@@ -228,4 +228,33 @@ The date components have an additional `bindings` key that may be specified. Bin
 },
 ```
 
-### Options
+### S-Grid in Options
+The following s-grid classes could be specified in any field's options object: 
+* Sizing classes `xs`, `sm`, `md`, `lg`, `xl`.
+* Offset classes `offset-xs`, `offset-sm`, `offset-md`, `offset-lg`, `offset-xl`
+
+For more information, please see [s-grid-cell documentation](https://github.com/ianrothmann/sGridVue)
+
+#### Examples
+This one positions the field on the right on medium screens and larger.
+
+```javascript
+options:{
+  md : 6,
+  offset-md: 6
+}
+```
+
+This one would limit the size to 2/3 of the screen on small screens, half on medium or larger. `xs` screens would be 10/12 sized.
+```javascript
+options:{
+  md : 6,
+  sm : 8,
+  xs : 10
+}
+```
+
+
+
+
+They are specified as follows
