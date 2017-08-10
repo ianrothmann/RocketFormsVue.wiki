@@ -63,33 +63,146 @@ Single option selects requires additional parameters:
            {userid:2,name:'Person 2'},
            {userid:3,name:'Person 3'},
            {userid:4,name:'Person 4'},
-         ]},
+         ]
+},
 ```
 #### Multi-option selects
-```javascript
+Multiple option selects requires additional parameters:
+* `items` - An array of objects containing the items to display
+* `idcol` - The key that will be used for the value in the `items` array
+* `valuecol` - The key that will be displayed in the select box.
 
+In order to control a maximum or minimum number of items selected, you may use `min_array_length:[min_num]` or  `max_array_length:[max_num]` in the validation field.
+
+```javascript
+ {
+  'type' : 'multi-option', 
+  name : 'coworkerid', 
+  idcol:'userid', 
+  valuecol:'name', 
+  label : 'Co-workers', 
+  validation : 'required|min_array_length:3', 
+  options : {},
+  items:[
+                     {userid:1,name:'Person 1'},
+                     {userid:2,name:'Person 2'},
+                     {userid:3,name:'Person 3'},
+                     {userid:4,name:'Person 4'},
+                     {userid:6,name:'Person 6'},
+                     {userid:7,name:'Person 7'},
+                     {userid:8,name:'Person 8'},
+                     {userid:9,name:'Person 9'},
+                     {userid:10,name:'Person 10'},
+                     {userid:11,name:'Person 11'},
+                     {userid:12,name:'Person 12'},
+          ]
+},
 ```
 #### Single files
 ```javascript
-
+{
+ 'type' : 'file', 
+ name : 'profilepic', 
+ label : 'File',
+ url:'multiupload', 
+ validation : 'required', 
+ options : {}
+},
 ```
 #### Multiple files
 ```javascript
-
+{
+ 'type' : 'files',
+ name : 'files_example', 
+ label : 'Files', 
+ url:'multiupload', 
+ validation : 'min_array_length:2', 
+ options : {}
+},
+```
+#### Single images
+```javascript
+{
+ 'type' : 'image', 
+ name : 'profilepic', 
+ label : 'Profile picture', 
+ url:'multiupload', 
+ validation : 'required', 
+ options : {}
+},
+```
+#### Multiple images
+```javascript
+{
+ 'type' : 'images', 
+ name : 'images_example',
+ label : 'Images', 
+ url:'multiupload', 
+ validation : 'min_array_length:2', 
+ options : {}
+},
 ```
 #### Boolean
 ```javascript
-
+{
+'type' : 'boolean', 
+ name : 'tc', 
+ label : 'I accept the terms and conditions', 
+ validation : 'required', 
+ options : {}
+},
+                
+{
+ 'type' : 'boolean', 
+ name : 'tc', 
+ label : 'I accept the terms and conditions', 
+ validation : 'required',
+ options : {checkbox:true}
+},
 ```
 #### Date
+The date components have an additional `bindings` key that may be specified. Bindings is an object that could be set to `allowBefore:[fieldName]` or `allowAfter:[fieldName]`. This then enforces a relationship like start and end date, meaning that the start date could not be after the end date and vice versa.
 ```javascript
+{
+ 'type' : 'date', 
+ name : 'startdate', 
+ label : 'Start Date', 
+ validation : 'required', 
+ options : {hint:'Hint here', persistentHint:true},
+ bindings: {
+   allowBefore:'enddate'
+ }
+},
 
+{
+ 'type' : 'date', 
+ name : 'enddate', 
+ label : 'End Date', 
+ validation : 'required', 
+ options : {hint:'Hint here', persistentHint:true},
+ bindings: {
+   allowAfter:'startdate'
+ }
+},
 ```
 #### Time
 ```javascript
-
+{
+ 'type' : 'time', 
+ name : 'time', 
+ label : 'Time', 
+ validation : 'required', 
+ options : {hint:'Hint here', persistentHint:true}
+},
 ```
 #### Date time
 ```javascript
-
+{
+ 'type' : 'datetime', 
+ name : 'datetime', 
+ dateLabel : 'Date', 
+ timeLabel : 'Time', 
+ validation : 'required', 
+ options : {}
+},
 ```
