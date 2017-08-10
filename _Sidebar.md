@@ -16,9 +16,9 @@
 * [Rocket delete][del]
 
 [home]: https://github.com/ianrothmann/RocketDataLaravel/wiki
-[del]: https://github.com/ianrothmann/RocketDataLaravel/wiki
-[viewedit]: https://github.com/ianrothmann/RocketDataLaravel/wiki
-[view]: https://github.com/ianrothmann/RocketDataLaravel/wiki
-[viewrender]: https://github.com/ianrothmann/RocketDataLaravel/wiki
-[formrender]: https://github.com/ianrothmann/RocketDataLaravel/wiki
-[form]: https://github.com/ianrothmann/RocketDataLaravel/wiki
+[del]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Delete
+[viewedit]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-View-and-Edit
+[view]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-View
+[viewrender]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-View-Renderer
+[formrender]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Form-Renderer
+[form]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Form
