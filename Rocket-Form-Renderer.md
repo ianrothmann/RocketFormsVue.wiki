@@ -35,6 +35,13 @@ data : {
 
 ## Events
 
+The following events are available
+
+* `@valid` - Triggers after validation is successful. For internal and external submit buttons. It sends the `formData` to the event handler `handler(formData)=>{}`.
+* `@invalid` - Triggers when validation fails. For internal and external submit buttons. It sends the `formData` to the event handler `handler(formData)=>{}`.
+* `@change` - Triggers each time a user changes any field in the form. This gives you a real time view of the formData object. It sends the `formData` to the event handler `handler(formData)=>{}`.
+* `@input` - User for v-model. It also triggers when validation succeeds.
+
 ## External submission
 To use external submission: 
 * Don't specify `submit-button` and `cancel-button`.
@@ -76,8 +83,27 @@ methods : {
         }
 ```
 
-
-
 ## Modifiers
 
 ## Scoped slots
+Scoped slots could be used to include ANY custom code anywhere in the form. This is a 2 step process:
+* Include a type `scoped-slot` as part of the form definition object and give it a `name`.
+* Add the scoped slot inside the renderer in a template tag, referring to the provided name in the `slot` field. 
+
+```javascript
+definition : {
+  ...
+    {'type' : 'scoped-slot', name : 'displaydata'},
+  ...
+}
+```
+
+```html
+ <rocket-form-renderer :definition="def" v-model="data">
+                    <template scope="data" slot="displaydata">
+                        <code>{{data}}</code>
+                    </template>
+ </rocket-form-renderer>
+```
+
+`scope="data"` receives the formData object in its current state. You may use it to display anything, like charts etc. In this case it is used to print the data object.
