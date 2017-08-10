@@ -44,7 +44,7 @@ definition : [
                     <template scope="data" slot="displaydata">
                         <code>{{data}}</code> <!-- You can do anything here -->
                     </template>
- </rocket-voew-renderer>
+ </rocket-view-renderer>
 ```
 
 `scope="data"` receives the record that was injected with `:value` or `v-model`. You may use it to display anything, like charts etc. In this case it is used to print the data object between `code` tags.
