@@ -182,7 +182,7 @@ In order to control a maximum or minimum number of items selected, you may use `
 ```
 #### Boolean
 It creates a switch by default. You may override the switch by specifying `checkbox:true` in options.
-* `options` may contain any `` [properties]().
+* `options` may contain any `rw-switch` or `rw-checkbox` [properties](https://github.com/ianrothmann/RocketVueAppFramework/wiki/Checkboxes-and-Switches).
 
 ```javascript
 {
