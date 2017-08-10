@@ -227,3 +227,5 @@ The date components have an additional `bindings` key that may be specified. Bin
  options : {}
 },
 ```
+
+### Options
