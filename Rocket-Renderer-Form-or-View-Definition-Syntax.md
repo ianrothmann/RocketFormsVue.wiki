@@ -40,8 +40,29 @@ This is inside a field/group object in a definition array.
 #### Text inputs
 
 ```javascript
- {'type' : 'text', name : 'email', label : 'Email', validation : 'required|email', options : {'data-vv-delay':'1000','prepend-icon':'mail','hint':'We hate spam as much as you do',persistentHint:true}},
- {'type' : 'text', name : 'name', label : ' Name', validation : 'required', options : {md:6,'prepend-icon':'person'}},
+{
+ 'type' : 'text', 
+ name : 'email', 
+ label : 'Email', 
+ validation : 'required|email', 
+ options : {
+   'data-vv-delay':'1000',
+   'prepend-icon':'mail',
+   'hint':'We hate spam as much as you do',
+   persistentHint:true
+  }
+},
+{
+ 'type' : 'text', 
+ name : 'name', 
+ label : ' Name', 
+ validation : 'required', 
+ options : {
+   md:6,
+   'prepend-icon':
+   'person'
+  }
+},
 ```
 
 #### Single option selects
