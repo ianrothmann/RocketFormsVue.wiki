@@ -32,7 +32,7 @@ data : {
 ```
 
 ## Definition Array
-This wiki page is [This wiki page is dedicated](https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Renderer-Form-or-View-Definition-Syntax) to the definition array syntax.
+[This wiki page is dedicated](https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Renderer-Form-or-View-Definition-Syntax) to the definition array syntax.
 
 ## Events
 
