@@ -17,7 +17,7 @@
 * [Rocket delete][del]
 
 [def]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Form-View-Definition-Array-Syntax
-[home]: https://github.com/ianrothmann/RocketDataLaravel/wiki
+[home]: https://github.com/ianrothmann/RocketFormsVue/wiki
 [del]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Delete
 [viewedit]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-View-and-Edit
 [view]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-View
