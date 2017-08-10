@@ -4,7 +4,7 @@ The renderer can handle its own submission and cancel buttons and validation (in
 This is example is for internal submission handling.
 
 The renderer needs to receive:
-* A form definition object
+* A form definition array
 * Optional form data in `v-model` typically for edit operation
 * An id, that is used to identify the renderer for external validation or submission triggers etc.
 * Optional text for the submit button. This embeds a  submit button below the form that submits and triggers `@valid` or `@invalid`
@@ -31,7 +31,13 @@ data : {
   }
 ```
 
-## Definition Object
+## Definition Array
+The form definition is sent as an array of objects that could either be a field of a group. For fields, each object has the following properties to be set:
+* `type` - This is the field type. Different types are discussed later in this section. `text`, `single-option`, etc.
+* `name` - This is the field name, it will be the key n the formData object returned.
+* `label` - The label to be displayed for the field.
+* `validation` - The VeeValidate rules for validation/ This might also include the `server:validator_name` validator.
+* `options` - An object containing any other field specific options that should be passed to the component. For instance, if the `type` is `text`, it will render a `rw-input` text component, so `hint`, `persistentHint`, `prependIcon` or any other `rw-input` may be specified there. Please remember to use camelCase. You can further specify `s-grid-cell` properties such as `md`, `xs`, `sm` etc. This will mainly be used to position elements next to each other on larger screens.
 
 ## Events
 
@@ -83,27 +89,25 @@ methods : {
         }
 ```
 
-## Modifiers
-
 ## Scoped slots
 Scoped slots could be used to include ANY custom code anywhere in the form. This is a 2 step process:
-* Include a type `scoped-slot` as part of the form definition object and give it a `name`.
+* Include a type `scoped-slot` as part of the form definition array and give it a `name`.
 * Add the scoped slot inside the renderer in a template tag, referring to the provided name in the `slot` field. 
 
 ```javascript
-definition : {
+definition : [
   ...
     {'type' : 'scoped-slot', name : 'displaydata'},
   ...
-}
+]
 ```
 
 ```html
  <rocket-form-renderer :definition="def" v-model="data">
                     <template scope="data" slot="displaydata">
-                        <code>{{data}}</code>
+                        <code>{{data}}</code> <!-- You can do anything here -->
                     </template>
  </rocket-form-renderer>
 ```
 
-`scope="data"` receives the formData object in its current state. You may use it to display anything, like charts etc. In this case it is used to print the data object.
+`scope="data"` receives the formData object in its current state. You may use it to display anything, like charts etc. In this case it is used to print the data object between `code` tags.
