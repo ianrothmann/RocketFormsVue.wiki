@@ -11,7 +11,15 @@ The renderer needs to receive:
 * Optional text for the cancel button, this adds a cancel button and triggers the `@cancel` event.
 
 ```html
-<rocket-form-renderer id="form1" :definition="def" v-model="formData" @valid="validForm($event)" @invalid="invalidForm($event)" submit-button="Submit" cancel-button="Cancel" @cancel="formCancel()">
+<rocket-form-renderer 
+  id="form1" 
+  :definition="def" 
+  v-model="formData" 
+  @valid="validForm($event)" 
+  @invalid="invalidForm($event)" 
+  submit-button="Submit" 
+  cancel-button="Cancel" 
+  @cancel="formCancel()">
 </rocket-form-renderer>
 ```
 
@@ -36,7 +44,13 @@ To use external submission:
 
 For example:
 ```html
-<rocket-form-renderer id="form1" :definition="def" v-model="formData" @valid="validForm($event)" @invalid="invalidForm($event)" submit-button="Submit">
+<rocket-form-renderer 
+ id="form1" 
+ :definition="def" 
+ v-model="formData" 
+ @valid="validForm($event)" 
+ @invalid="invalidForm($event)" 
+>
 </rocket-form-renderer>
 <rw-btn @click="submitForm()">Submit</rw-btn>
 ```
