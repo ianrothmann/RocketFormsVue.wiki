@@ -1,5 +1,6 @@
 # Rocket Forms in Vue
 * [Home][home]
+* [Defining a renderer form][def]
 
 # Form handlers
 * [Rocket Form Renderer][formrender]
@@ -15,6 +16,7 @@
 # Delete handlers
 * [Rocket delete][del]
 
+[def]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Form-View-Definition-Array-Syntax
 [home]: https://github.com/ianrothmann/RocketDataLaravel/wiki
 [del]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Delete
 [viewedit]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-View-and-Edit
