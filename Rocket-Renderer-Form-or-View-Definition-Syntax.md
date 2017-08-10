@@ -37,6 +37,9 @@ This is inside a field/group object in a definition array.
 
 ### Field types supported
 
+* `options` may contain any `rw-input` [properties](https://github.com/ianrothmann/RocketVueAppFramework/wiki/Input). You can add icons, hints etc.
+* To specify a text area, just add `multiline:true` in options
+
 #### Text inputs
 
 ```javascript
@@ -70,6 +73,7 @@ Single option selects requires additional parameters:
 * `items` - An array of objects containing the items to display
 * `idcol` - The key that will be used for the value in the `items` array
 * `valuecol` - The key that will be displayed in the select box.
+* `options` may contain any `rw-select` [properties](https://github.com/ianrothmann/RocketVueAppFramework/wiki/Selects).
 
 ```javascript
  {'type' : 'single-option', 
@@ -92,6 +96,7 @@ Multiple option selects requires additional parameters:
 * `items` - An array of objects containing the items to display
 * `idcol` - The key that will be used for the value in the `items` array
 * `valuecol` - The key that will be displayed in the select box.
+* `options` may contain any `rw-multi-select` [properties](https://github.com/ianrothmann/RocketVueAppFramework/wiki/Selects).
 
 In order to control a maximum or minimum number of items selected, you may use `min_array_length:[min_num]` or  `max_array_length:[max_num]` in the validation field.
 
@@ -120,6 +125,9 @@ In order to control a maximum or minimum number of items selected, you may use `
 },
 ```
 #### Single files
+* Requires an additional `url` parameter to specify where the upload should go. Remember that the uploads could seamlessly be handled by `RocketUpload`.
+* `options` may contain any `rw-multi-file` [properties](https://github.com/ianrothmann/RocketVueAppFramework/wiki/Upload).
+
 ```javascript
 {
  'type' : 'file', 
@@ -131,6 +139,9 @@ In order to control a maximum or minimum number of items selected, you may use `
 },
 ```
 #### Multiple files
+* Requires an additional `url` parameter to specify where the upload should go. Remember that the uploads could seamlessly be handled by `RocketUpload`. Again use `min_array_length` or `max_Array_length` to validate a min or max number of uploaded items.
+* `options` may contain any `rw-multi-file` [properties](https://github.com/ianrothmann/RocketVueAppFramework/wiki/Upload).
+
 ```javascript
 {
  'type' : 'files',
@@ -142,6 +153,9 @@ In order to control a maximum or minimum number of items selected, you may use `
 },
 ```
 #### Single images
+* Requires an additional `url` parameter to specify where the upload should go. Remember that the uploads could seamlessly be handled by `RocketUpload`.
+* `options` may contain any `rw-multi-file` [properties](https://github.com/ianrothmann/RocketVueAppFramework/wiki/Upload).
+
 ```javascript
 {
  'type' : 'image', 
@@ -153,6 +167,9 @@ In order to control a maximum or minimum number of items selected, you may use `
 },
 ```
 #### Multiple images
+* Requires an additional `url` parameter to specify where the upload should go. Remember that the uploads could seamlessly be handled by `RocketUpload`. Again use `min_array_length` or `max_Array_length` to validate a min or max number of uploaded items.
+* `options` may contain any `rw-multi-file` [properties](https://github.com/ianrothmann/RocketVueAppFramework/wiki/Upload).
+
 ```javascript
 {
  'type' : 'images', 
@@ -164,6 +181,9 @@ In order to control a maximum or minimum number of items selected, you may use `
 },
 ```
 #### Boolean
+It creates a switch by default. You may override the switch by specifying `checkbox:true` in options.
+* `options` may contain any `` [properties]().
+
 ```javascript
 {
 'type' : 'boolean', 
@@ -182,7 +202,9 @@ In order to control a maximum or minimum number of items selected, you may use `
 },
 ```
 #### Date
-The date components have an additional `bindings` key that may be specified. Bindings is an object that could be set to `allowBefore:[fieldName]` or `allowAfter:[fieldName]`. This then enforces a relationship like start and end date, meaning that the start date could not be after the end date and vice versa.
+* The date components have an additional `bindings` key that may be specified. Bindings is an object that could be set to `allowBefore:[fieldName]` or `allowAfter:[fieldName]`. This then enforces a relationship like start and end date, meaning that the start date could not be after the end date and vice versa.
+* `options` may contain any `rw-date` [properties](https://github.com/ianrothmann/RocketVueAppFramework/wiki/Date-and-time).
+
 ```javascript
 {
  'type' : 'date', 
@@ -207,6 +229,8 @@ The date components have an additional `bindings` key that may be specified. Bin
 },
 ```
 #### Time
+* `options` may contain any `rw-time` [properties](https://github.com/ianrothmann/RocketVueAppFramework/wiki/Date-and-time).
+
 ```javascript
 {
  'type' : 'time', 
@@ -217,6 +241,11 @@ The date components have an additional `bindings` key that may be specified. Bin
 },
 ```
 #### Date time
+* This type creates date and time fields that have to both be completed for validation to succeed.
+* Datetime also supports the above described `bindings` in the object to link different components and force before and after.
+* `options` may contain any `rw-datetime` [properties](https://github.com/ianrothmann/RocketVueAppFramework/wiki/Date-and-time).
+
+
 ```javascript
 {
  'type' : 'datetime', 
@@ -254,7 +283,5 @@ options:{
 }
 ```
 
-
-
-
-They are specified as follows
+### VeeValidate data properties in options
+You may also specify any `v-validate` properties, such as `data-vv-delay` in the options object.
