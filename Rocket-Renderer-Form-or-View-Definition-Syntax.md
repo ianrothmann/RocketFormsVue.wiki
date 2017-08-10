@@ -17,8 +17,13 @@ For groups, the following should be set:
 * `show` - A closure function that receives the formData, containing logic on whether the **group** should be shown, returning a `boolean`.
 * `inputs` - An array of field objects described above. These are the fields in the section.
 
-### Show function example
+### Show closure syntax
 This is inside a field/group object in a definition array. 
+```javascript
+ show : (formData)=>{
+         return data.mobile!=='1234';
+       },
+```
 
 ### Field types supported
 
@@ -40,10 +45,3 @@ This is inside a field/group object in a definition array.
 
 #### Date time
 
-
-
-```javascript
- show : (formData)=>{
-         return data.mobile!=='1234';
-       },
-```
