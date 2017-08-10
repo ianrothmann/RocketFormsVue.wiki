@@ -8,6 +8,7 @@ Rocketform takes the following properties:
 * `operation` - it could be `add`, `edit` or `add-edit`.
 * `save-button-text` - The button text during the edit operation.
 * `create-button-text` - The button text during the create operation.
+* `cancel-button-text` - The cancel button's text.
 * `id` - The record id if it is an edit operation.
 
 Rocketform will get and save it's own definition and data.
@@ -41,6 +42,7 @@ Rocketform will get and save it's own definition and data.
 ## Events
 * `@saved` gets called when the edit operation succeeds. It sends the form data to the handler.
 * `@created` gets called when the create operation succeeds. It sends the form data to the handler.
+* `@cancel` gets called when the cancel button is clicked.
 * `@input` is used for v-model and receives the id when the add operation succeeds in `add-edit` mode.
 
 ## Modifiers
