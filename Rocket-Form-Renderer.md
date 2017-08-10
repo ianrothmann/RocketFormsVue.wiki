@@ -38,7 +38,16 @@ The form definition is sent as an array of objects that could either be a field 
 * `label` - The label to be displayed for the field.
 * `validation` - The VeeValidate rules for validation/ This might also include the `server:validator_name` validator.
 * `options` - An object containing any other field specific options that should be passed to the component. For instance, if the `type` is `text`, it will render a `rw-input` text component, so `hint`, `persistentHint`, `prependIcon` or any other `rw-input` may be specified there. Please remember to use camelCase. You can further specify `s-grid-cell` properties such as `md`, `xs`, `sm` etc. This will mainly be used to position elements next to each other on larger screens.
+* `show` - A closure function that receives the formData, containing logic on whether the field should be shown, returning a `boolean`.
 
+### Show function example
+This is inside a field/group object in a definition array. 
+
+```javascript
+ show : (formData)=>{
+         return data.mobile!=='1234';
+       },
+```
 ## Events
 
 The following events are available
