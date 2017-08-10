@@ -1,6 +1,6 @@
 # Rocket Forms in Vue
 * [Home][home]
-* [Defining a renderer form][def]
+* [Renderer definition syntax][def]
 
 # Form handlers
 * [Rocket Form Renderer][formrender]
