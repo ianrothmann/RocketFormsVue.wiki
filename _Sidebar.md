@@ -16,7 +16,7 @@
 # Delete handlers
 * [Rocket delete][del]
 
-[def]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Form-View-Definition-Array-Syntax
+[def]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Renderer-Form-or-View-Definition-Syntax
 [home]: https://github.com/ianrothmann/RocketFormsVue/wiki
 [del]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Delete
 [viewedit]: https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-View-and-Edit
