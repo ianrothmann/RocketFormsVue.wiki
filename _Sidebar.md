@@ -1,5 +1,4 @@
-## Rocket Forms in Vue
+# Rocket Data
 * [Home][home]
-* [Manipulation Definition][home]
 
-[home] : https://github.com/ianrothmann/RocketDataLaravel/wiki/Defining-a-data-provider
+[home]: https://github.com/ianrothmann/RocketDataLaravel/wiki
