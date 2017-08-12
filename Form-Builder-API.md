@@ -47,6 +47,20 @@ etc..
 
 ## Validation methods
 These methods define validation on all field types (except sections):
+* `.withValidation(veeValidators)` to add validators in [VeeValidate](http://vee-validate.logaretm.com/rules.html#available-validations) style. For example `'required|email'`. **All fields are required by default**. Also note that adding validators clears any previously set validators.
+* `.withoutValidation()` to clear validation on the field.
+* `.withValidationDelay(ms)` to debounce a number of milliseconds before validating.
+* `.withValidationLabel(val)` to add a different validation label.
+
+Example:
+
+```javascript
+let def=[
+           builder.text('name','Name').withoutValidation(),
+           builder.text('email','Email').withValidation('required|email');
+etc..
+ ];
+```
 
 ## Display Logic
 You can use `.onlyShowWhen(closure)` to set display logic. The closure receives the formData in its current state, and should return a `boolean` (show=true, hide=false).
