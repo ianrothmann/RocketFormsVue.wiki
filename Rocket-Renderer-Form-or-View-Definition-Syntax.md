@@ -139,7 +139,7 @@ In order to control a maximum or minimum number of items selected, you may use `
 },
 ```
 #### Multiple files
-* Requires an additional `url` parameter to specify where the upload should go. Remember that the uploads could seamlessly be handled by `RocketUpload`. Again use `min_array_length` or `max_Array_length` to validate a min or max number of uploaded items.
+* Requires an additional `url` parameter to specify where the upload should go. Remember that the uploads could seamlessly be handled by `RocketUpload`. Again use `min_array_length` or `max_array_length` to validate a min or max number of uploaded items.
 * `options` may contain any `rw-multi-file` [properties](https://github.com/ianrothmann/RocketVueAppFramework/wiki/Upload).
 
 ```javascript
@@ -167,7 +167,7 @@ In order to control a maximum or minimum number of items selected, you may use `
 },
 ```
 #### Multiple images
-* Requires an additional `url` parameter to specify where the upload should go. Remember that the uploads could seamlessly be handled by `RocketUpload`. Again use `min_array_length` or `max_Array_length` to validate a min or max number of uploaded items.
+* Requires an additional `url` parameter to specify where the upload should go. Remember that the uploads could seamlessly be handled by `RocketUpload`. Again use `min_array_length` or `max_array_length` to validate a min or max number of uploaded items.
 * `options` may contain any `rw-multi-file` [properties](https://github.com/ianrothmann/RocketVueAppFramework/wiki/Upload).
 
 ```javascript
