@@ -134,6 +134,18 @@ builder.multiOption('fieldName','label')
 **A search box is automatically added if there are more than 10 items**
 
 ### Date
+Constructs with `date(fieldName,label)`. The following methods are available:
+* `.withHint(val)`
+* `.withPersistentHint(val)`
+* `.withIcon(val)` - This prepends the icon
+* `.withIconAppended(val)`
+* `.allowBefore('fieldName')` - Only allow values before another 
+
+### Time
+Constructs with `time(fieldName,label)`. The following methods are available:
+
+### Datetime
+Constructs with `dateTime(fieldName,dateLabel,timeLabel)`. The following methods are available:
 
 
 ## Validation methods
@@ -192,6 +204,10 @@ let def=[
 etc..
  ];
 ```
+
+## Other Options
+Any other component specific options may be added with `.withOption(key,value)`. Please read 
+ [renderer definition syntax](https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Renderer-Form-or-View-Definition-Syntax) for more information.
 
 # Complete example
 
