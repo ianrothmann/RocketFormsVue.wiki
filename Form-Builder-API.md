@@ -95,6 +95,47 @@ builder.longText('fieldName','label')
        .withIcon('lock');
 ```
 
+### Single Option
+Constructs with `singleOption(fieldName,label)`. The following methods are available:
+* `.withItems(valueArr)` - Array containing selectable value objects.
+* `.identifiedBy(idcol,valuecol)` - The object keys in the items array. By default `id,text`.
+* `.withHint(val)`
+* `.withPersistentHint(val)`
+* `.withIcon(val)` - This prepends the icon
+* `.withIconAppended(val)`
+
+```javascript
+builder.singleOption('fieldName','label')
+       .withItems([{roleid:1,name:'Super'},{roleid:2,name:'Normal'}])
+       .identifiedBy('roleid','name')
+       .withIcon('lock');
+```
+
+**Rocket form renderer inserts a `rw-select` when there are more than 2 items and a radio group if there are less**
+
+**A search box is automatically added if there are more than 10 items**
+
+### Multi Option
+Constructs with `multiOption(fieldName,label)`. The following methods are available:
+* `.withItems(valueArr)` - Array containing selectable value objects.
+* `.identifiedBy(idcol,valuecol)` - The object keys in the items array. By default `id,text`.
+* `.withHint(val)`
+* `.withPersistentHint(val)`
+* `.withIcon(val)` - This prepends the icon
+* `.withIconAppended(val)`
+
+```javascript
+builder.multiOption('fieldName','label')
+       .withItems([{roleid:1,name:'Super'},{roleid:2,name:'Normal'}])
+       .identifiedBy('roleid','name')
+       .withIcon('lock');
+```
+
+**A search box is automatically added if there are more than 10 items**
+
+### Date
+
+
 ## Validation methods
 These methods define validation on all field types (except sections):
 * `.withValidation(veeValidators)` to add validators in [VeeValidate](http://vee-validate.logaretm.com/rules.html#available-validations) style. For example `'required|email'`. **All fields are required by default**. Also note that adding validators clears any previously set validators.
