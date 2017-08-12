@@ -1,6 +1,8 @@
 ## Introduction
 The form builder api is a fluent javascript api that is syntactic sugar round the [renderer definition syntax](https://github.com/ianrothmann/RocketFormsVue/wiki/Rocket-Renderer-Form-or-View-Definition-Syntax) to make it easier to define `rocket-form-renderer` or `rocket-view-renderer` definitions.
 
+**Please see the complete example at the bottom of the page**
+
 Inside any Vue component, get the builder object
 
 ```javascript
@@ -43,6 +45,54 @@ const builder=this.$rf.builder;
            builder.password('email','Email')
 etc..
  ];
+```
+
+## Field types
+
+### Text
+Constructs with `text(fieldName,label)`. The following methods are available:
+* `.withHint(val)`
+* `.withPersistentHint(val)`
+* `.withIcon(val)` - This prepends the icon
+* `.withIconAppended(val)`
+* `.withPrefix(val)`
+* `.withSuffix(val)`
+
+```javascript
+builder.text('fieldName','label')
+       .withPersistentHint('Hint Here')
+       .withIcon('person')
+       .withSuffix(val);
+```
+
+### Password
+Constructs with `password(fieldName,label)`. The following methods are available:
+* `.withHint(val)`
+* `.withPersistentHint(val)`
+* `.withIcon(val)` - This prepends the icon
+* `.withIconAppended(val)`
+* `.withPrefix(val)`
+* `.withSuffix(val)`
+
+```javascript
+builder.password('fieldName','label')
+       .withIcon('lock');
+```
+
+### Long Text
+Constructs with `longText(fieldName,label)`. The following methods are available:
+* `.withRows(numberOfRows)`
+* `.withHint(val)`
+* `.withPersistentHint(val)`
+* `.withIcon(val)` - This prepends the icon
+* `.withIconAppended(val)`
+* `.withPrefix(val)`
+* `.withSuffix(val)`
+
+```javascript
+builder.longText('fieldName','label')
+       .withRows(4)
+       .withIcon('lock');
 ```
 
 ## Validation methods
@@ -100,4 +150,38 @@ let def=[
            builder.text('email','Email').offsetLg(2).md(6)
 etc..
  ];
+```
+
+# Complete example
+
+```javascript
+ const builder=this.$rf.builder;
+            let def=[
+                builder.text('name','Name'),
+                builder.text('email','Email'),
+                builder.password('pwd','Password'),
+                builder.singleOption('typeid','User type').withItems([{id:1,text:'Super'},{id:2,text:'Normal'}]).identifiedBy('id','text'),
+                builder.section('About Yourself').withFields([
+                    builder.date('fromdate'),
+                    builder.time('startsat'),
+                ]).onlyShowWhen((data)=>{
+                    return data.name==='Ian';
+                }),
+
+            ];
+
+
+            let data={
+                name : 'Ian Rothmann',
+                email : 'ian@example.com1'
+            };
+
+            this.$formDialog('Register','Please enter your <strong>registration</strong> details',def,data,'40%',true).then((response)=>{
+                if(response.valid){
+                    this.$dialog('Hallo '+response.data.name,'We will email you at: '+response.data.email);
+                    console.log(response.data);
+                }else{
+                   // this.$dialog('Sorry','We are sorry that you clicked '+response.btn);
+                }
+            });
 ```
