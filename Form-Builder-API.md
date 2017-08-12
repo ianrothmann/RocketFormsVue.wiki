@@ -139,8 +139,11 @@ Constructs with `date(fieldName,label)`. The following methods are available:
 * `.withPersistentHint(val)`
 * `.withIcon(val)` - This prepends the icon
 * `.withIconAppended(val)`
-* `.allowBefore('fieldName')` - Only allow values before another 
-
+* `.allowBefore('2017-01-01')` - Only allow values before specified date
+* `.allowAfter('2017-01-01')` - Only allow values afterspecified date
+* `.allowedDates(dateFuncOrArrOrObj)` - Please see [Vuetify documentation](https://vuetifyjs.com/components/pickers) on allowedDates.
+* `.bindToAllowBefore('fieldName')` - Only allow values before specified date in another field in this definition.
+* `.bindToAllowAfter('fieldName')` - Only allow values after specified date in another field in this definition.
 ### Time
 Constructs with `time(fieldName,label)`. The following methods are available:
 * `.withHint(val)`
@@ -154,6 +157,11 @@ Constructs with `dateTime(fieldName,dateLabel,timeLabel)`. The following methods
 * `.withPersistentHint(val)`
 * `.withIcon(val)` - This prepends the icon
 * `.withIconAppended(val)`
+* `.allowBefore('2017-01-01')` - Only allow values before specified date
+* `.allowAfter('2017-01-01')` - Only allow values afterspecified date
+* `.allowedDates(dateFuncOrArrOrObj)` - Please see [Vuetify documentation](https://vuetifyjs.com/components/pickers) on allowedDates.
+* `.bindToAllowBefore('fieldName')` - Only allow values before specified date in another field in this definition.
+* `.bindToAllowAfter('fieldName')` - Only allow values after specified date in another field in this definition.
 
 
 ### File
