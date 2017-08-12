@@ -143,9 +143,64 @@ Constructs with `date(fieldName,label)`. The following methods are available:
 
 ### Time
 Constructs with `time(fieldName,label)`. The following methods are available:
+* `.withHint(val)`
+* `.withPersistentHint(val)`
+* `.withIcon(val)` - This prepends the icon
+* `.withIconAppended(val)`
 
 ### Datetime
 Constructs with `dateTime(fieldName,dateLabel,timeLabel)`. The following methods are available:
+* `.withHint(val)`
+* `.withPersistentHint(val)`
+* `.withIcon(val)` - This prepends the icon
+* `.withIconAppended(val)`
+
+
+### File
+* `to(url)` - This sets the upload endpoint.  Remember that the uploads could seamlessly be handled by `RocketUpload` in which case a laravel route could be specified.
+
+```javascript
+builder.images('fieldName','label')
+       .to('/upload');
+```
+
+### Files
+* `to(url)` - This sets the upload endpoint.  Remember that the uploads could seamlessly be handled by `RocketUpload` in which case a laravel route could be specified.
+
+```javascript
+builder.images('fieldName','label')
+       .to('/upload')
+       .addValidation('required|max_array_length:4|min_array_length:2')
+```
+
+**Use `min_array_length:num` or `max_array_length:num` to validate a min or max number of uploaded items.** This example forces between 2 and 4 files.
+
+### Image
+* `to(url)` - This sets the upload endpoint.  Remember that the uploads could seamlessly be handled by `RocketUpload` in which case a laravel route could be specified.
+
+```javascript
+builder.images('fieldName','label')
+       .to('/upload');
+```
+
+### Images
+Constructs with `images(fieldName,label)`. The following methods are available:
+* `to(url)` - This sets the upload endpoint.  Remember that the uploads could seamlessly be handled by `RocketUpload` in which case a laravel route could be specified.
+
+```javascript
+builder.images('fieldName','label')
+       .to('/upload')
+       .addValidation('required|min_array_length:2')
+```
+
+**Use `min_array_length:num` or `max_array_length:num` to validate a min or max number of uploaded items.**
+
+
+### Switch
+Constructs with `bool(fieldName,label)`.
+
+### Single Checkbox
+Constructs with `check(fieldName,label)`.
 
 
 ## Validation methods
