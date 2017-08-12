@@ -24,6 +24,7 @@ The resulting definition is one that complies to the [renderer definition syntax
 
 The following methods (field types) are available on the builder object:
 * `section` to generate a new section with title and instructions on the form.
+* `slot` to register your scoped slot.
 * `text` to generate a `rw-input`.
 * `password` to generate a `rw-input` as type password.
 * `longText` to generate a `rw-input` with multiple rows.
@@ -210,6 +211,25 @@ Constructs with `bool(fieldName,label)`.
 ### Single Checkbox
 Constructs with `check(fieldName,label)`.
 
+## Scoped slots
+You may register your scoped slot by using `.slot('slotname')`. You can then put your slot content inside the renderer. The template receives the formData in its current state as `data` in the scope.
+
+For example:
+```html
+<rocket-form-renderer :definition="def" ...>
+    <template scope="data" slot="displaydata">
+        <code>@{{data}}</code>
+    </template>
+</rocket-form-renderer>
+```
+
+```javascript
+def:[
+... 
+builder.slot('displaydata')
+...
+]
+```
 
 ## Validation methods
 These methods define validation on all field types (except sections):
