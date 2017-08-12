@@ -45,6 +45,24 @@ etc..
  ];
 ```
 
+## Validation methods
+These methods define validation on all field types (except sections):
+
+## Display Logic
+You can use `.onlyShowWhen(closure)` to set display logic. The closure receives the formData in its current state, and should return a `boolean` (show=true, hide=false).
+
+Example:
+
+```javascript
+let def=[
+           builder.text('name','Name'),
+           builder.text('email','Email').onlyShowWhen((data)=>{
+                    return data.name==='Ian';
+                });
+etc..
+ ];
+```
+
 ## S-grid methods
 These S-grid methods are available on all field types:
 * `xs(size_number)` 
@@ -65,7 +83,7 @@ The following offset functions are available:
 ```javascript
 let def=[
            builder.text('name','Name').md(6).xs(10),
-           builder.password('email','Email').offsetLg(2).md(6)
+           builder.text('email','Email').offsetLg(2).md(6)
 etc..
  ];
 ```
